@@ -1,0 +1,6 @@
+{
+  "name": "УРОК+",
+  "description": "Единая система организации учебного процесса: КТП, умный календарь уроков, домашние задания, журнал, архив, ИИ-помощник и чат классов через Firebase Anonymous Auth.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

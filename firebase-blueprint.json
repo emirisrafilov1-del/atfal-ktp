@@ -1,0 +1,245 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Пользовательские настройки профиля без лишних персональных данных.",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "role": { "type": "string", "enum": ["teacher", "student"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["displayName", "role", "createdAt", "updatedAt"]
+    },
+    "UserMembership": {
+      "title": "UserMembership",
+      "description": "Указатель на класс, к которому подключён пользователь.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "grade": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "joinCode": { "type": "string", "minLength": 3, "maxLength": 20, "pattern": "^[A-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["teacher", "student"] },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "classId", "className", "subject", "grade", "joinCode", "role", "joinedAt"]
+    },
+    "ClassCodeLookup": {
+      "title": "ClassCodeLookup",
+      "description": "Сопоставление короткого кода класса с идентификатором класса для подключения учеников.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 3, "maxLength": 20, "pattern": "^[A-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "grade": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "classId", "className", "subject", "grade", "ownerId", "createdAt"]
+    },
+    "ClassRoom": {
+      "title": "ClassRoom",
+      "description": "Учебный класс с расписанием, предметом и кодом подключения.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "grade": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "academicYear": { "type": "string", "maxLength": 30 },
+        "description": { "type": "string", "maxLength": 500 },
+        "joinCode": { "type": "string", "minLength": 3, "maxLength": 20, "pattern": "^[A-Z0-9_\\-]+$" },
+        "scheduleDays": { "type": "array", "description": "Дни недели 1..7 (Пн..Вс), максимум 7 элементов." },
+        "startDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "lessonTime": { "type": "string", "maxLength": 20 },
+        "room": { "type": "string", "maxLength": 40 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "subject", "grade", "joinCode", "scheduleDays", "startDate", "ownerId", "createdAt", "updatedAt"]
+    },
+    "ClassMember": {
+      "title": "ClassMember",
+      "description": "Участник класса (учитель или ученик, вошедший через Firebase Auth).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "role": { "type": "string", "enum": ["teacher", "student"] },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "role", "joinedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Карточка ученика в журнале класса.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "note": { "type": "string", "maxLength": 300 },
+        "linkedUid": { "type": "string", "maxLength": 128 },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "order", "createdAt", "updatedAt"]
+    },
+    "KtpTopic": {
+      "title": "KtpTopic",
+      "description": "Строка календарно-тематического планирования (КТП).",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "unit": { "type": "string", "maxLength": 120 },
+        "hours": { "type": "number" },
+        "lessonType": { "type": "string", "maxLength": 60 },
+        "objective": { "type": "string", "maxLength": 500 },
+        "materials": { "type": "string", "maxLength": 500 },
+        "order": { "type": "number" },
+        "archived": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "hours", "order", "archived", "createdAt", "updatedAt"]
+    },
+    "Lesson": {
+      "title": "Lesson",
+      "description": "Карточка урока, сформированная автоматически из КТП.",
+      "type": "object",
+      "properties": {
+        "topicId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "unit": { "type": "string", "maxLength": 120 },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "time": { "type": "string", "maxLength": 20 },
+        "lessonNumber": { "type": "number" },
+        "lessonType": { "type": "string", "maxLength": 60 },
+        "objective": { "type": "string", "maxLength": 500 },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "materials": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["planned", "conducted", "cancelled", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "date", "lessonNumber", "status", "createdAt", "updatedAt"]
+    },
+    "Homework": {
+      "title": "Homework",
+      "description": "Домашнее задание классу или выбранным ученикам.",
+      "type": "object",
+      "properties": {
+        "lessonId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 3000 },
+        "dueDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "targetType": { "type": "string", "enum": ["class", "selected"] },
+        "targetStudentIds": { "type": "array", "description": "Максимум 60 ID учеников." },
+        "status": { "type": "string", "enum": ["active", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "dueDate", "targetType", "targetStudentIds", "status", "createdAt", "updatedAt"]
+    },
+    "Submission": {
+      "title": "Submission",
+      "description": "Выполнение домашнего задания учеником и оценка учителя.",
+      "type": "object",
+      "properties": {
+        "hwId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "status": { "type": "string", "enum": ["assigned", "submitted", "checked", "revision"] },
+        "answerText": { "type": "string", "maxLength": 2000 },
+        "teacherComment": { "type": "string", "maxLength": 1000 },
+        "grade": { "type": "number" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hwId", "studentId", "status", "updatedBy", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Посещаемость и оценка ученика за урок в журнале.",
+      "type": "object",
+      "properties": {
+        "lessonId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "present": { "type": "string", "enum": ["present", "absent", "late", "excused"] },
+        "grade": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["lessonId", "studentId", "present", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Сообщение в канале объявлений, общем чате класса или личной переписке.",
+      "type": "object",
+      "properties": {
+        "channel": { "type": "string", "enum": ["announcements", "general", "direct"] },
+        "threadId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "senderRole": { "type": "string", "enum": ["teacher", "student"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["channel", "threadId", "senderId", "senderName", "senderRole", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Профиль пользователя."
+    },
+    "/users/{userId}/memberships/{classId}": {
+      "schema": { "$ref": "#/entities/UserMembership" },
+      "description": "Список классов пользователя."
+    },
+    "/classCodes/{code}": {
+      "schema": { "$ref": "#/entities/ClassCodeLookup" },
+      "description": "Поиск класса по короткому коду подключения."
+    },
+    "/classes/{classId}": {
+      "schema": { "$ref": "#/entities/ClassRoom" },
+      "description": "Данные учебного класса."
+    },
+    "/classes/{classId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/ClassMember" },
+      "description": "Подключённые участники класса."
+    },
+    "/classes/{classId}/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Ученики класса в журнале."
+    },
+    "/classes/{classId}/ktpTopics/{topicId}": {
+      "schema": { "$ref": "#/entities/KtpTopic" },
+      "description": "Темы КТП."
+    },
+    "/classes/{classId}/lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/Lesson" },
+      "description": "Уроки календаря."
+    },
+    "/classes/{classId}/homeworks/{hwId}": {
+      "schema": { "$ref": "#/entities/Homework" },
+      "description": "Домашние задания."
+    },
+    "/classes/{classId}/submissions/{subId}": {
+      "schema": { "$ref": "#/entities/Submission" },
+      "description": "Ответы и проверки домашних заданий."
+    },
+    "/classes/{classId}/attendance/{attId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Записи журнала (посещаемость и оценки)."
+    },
+    "/classes/{classId}/messages/{msgId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Сообщения чата и объявления в реальном времени."
+    }
+  }
+}
