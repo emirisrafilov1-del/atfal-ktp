@@ -4,17 +4,20 @@
   --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-canvas: #F6F9F6;
+  --color-canvas: #FAFCF7;
   --color-surface: #FFFFFF;
-  --color-surface-subtle: #F1F5F2;
-  --color-border: #E2E8E3;
-  --color-border-strong: #CBD5CD;
-  --color-ink: #0F172A;
-  --color-ink-secondary: #475569;
-  --color-ink-muted: #64748B;
+  --color-surface-subtle: #F2F7EE;
+  --color-border: #E2E9DD;
+  --color-border-strong: #CBD6C3;
+  --color-ink: #142216;
+  --color-ink-secondary: #435445;
+  --color-ink-muted: #5F7061;
   --color-accent: #467A27;
   --color-accent-hover: #38631E;
-  --color-accent-soft: #F2F8EC;
+  --color-accent-soft: #EEF6E6;
+  --color-sky-soft: #EBF6FA;
+  --color-sun-soft: #FEF8D6;
+  --color-sun-ring: #E8D54B;
 }
 
 @layer base {
@@ -43,6 +46,14 @@
   text-wrap: balance;
 }
 
+/* Soft sky-and-sun backdrop echoing the Atfal’ School logo arcs */
+.atfal-hero-surface {
+  background:
+    radial-gradient(ellipse 85% 65% at 88% 8%, #D8EFF6 0%, rgba(216, 239, 246, 0) 68%),
+    radial-gradient(ellipse 70% 55% at 15% 100%, #FEF8D6 0%, rgba(254, 248, 214, 0) 68%),
+    #FFFFFF;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -53,7 +64,6 @@
   }
 }
 
-/* Subtle custom scrollbars for tables and chat */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -64,10 +74,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: #CBD6C3;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
+  background: #9EB093;
 }

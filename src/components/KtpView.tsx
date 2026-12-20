@@ -210,7 +210,7 @@ export function KtpView({
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="Например, Квадратные уравнения"
+                placeholder="Например, Правила таджвида или Квадратные уравнения"
                 maxLength={200}
                 required
                 className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm focus:border-[#467A27] focus:outline-none"
@@ -224,7 +224,7 @@ export function KtpView({
                 type="text"
                 value={unit}
                 onChange={(e) => setUnit(e.target.value)}
-                placeholder="Уравнения"
+                placeholder="30-й джуз / Акыда / Уравнения"
                 maxLength={120}
                 className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm focus:border-[#467A27] focus:outline-none"
               />
@@ -282,7 +282,7 @@ export function KtpView({
                 type="text"
                 value={materials}
                 onChange={(e) => setMaterials(e.target.value)}
-                placeholder="§9, с. 45–48, рабочая тетрадь"
+                placeholder="Мусхаф / §9, конспект, запись Zoom"
                 maxLength={500}
                 className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm focus:border-[#467A27] focus:outline-none"
               />

@@ -199,10 +199,10 @@ export function AiAssistantView({
               onChange={(e) => setTopic(e.target.value)}
               placeholder={
                 mode === 'ktp'
-                  ? 'Например, Линейные функции и системы уравнений'
+                  ? 'Например, Таджвид (нун сакина), Основы акыды или Русский ОГЭ'
                   : mode === 'announcement'
-                    ? 'Перенос контрольной работы на пятницу'
-                    : 'Например, Решение квадратных уравнений'
+                    ? 'Перенос урока в Zoom на четверг в 16:00 МСК'
+                    : 'Например, Сура Ан-Наба, Акыда или Сжатое изложение'
               }
               maxLength={300}
               className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm focus:border-[#467A27] focus:outline-none"

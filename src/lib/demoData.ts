@@ -10,70 +10,187 @@ function addDays(base: Date, days: number): string {
 }
 
 /**
- * Seeds two rich Russian demo classes once on explicit user click.
+ * Seeds authentic Atfal’ School demo classes (Tajweed, AI in Education, Russian OGE) once on explicit user click.
  */
 export async function seedDemoClasses(teacherName: string): Promise<string> {
   const uid = auth.currentUser?.uid;
   if (!uid) throw new Error('Не выполнена авторизация.');
 
   const start = new Date();
-  start.setDate(start.getDate() - 5);
+  start.setDate(start.getDate() - 4);
   const startDate = toIsoDate(start);
 
   const classesSpec = [
     {
-      classId: `cls_alg7a_${Date.now().toString(36)}`,
-      name: '7 «А» — Алгебра',
-      subject: 'Алгебра',
-      grade: '7 «А»',
-      joinCode: `ALG7A${Math.floor(10 + Math.random() * 89)}`,
-      scheduleDays: [1, 3, 5],
-      lessonTime: '09:30',
-      room: 'Каб. 304',
-      description: 'Основной курс алгебры 7 класса: линейные уравнения, функции и системы.',
+      classId: `cls_tajweed_${Date.now().toString(36)}`,
+      name: 'Тасхих 30-го джуза (девочки 11–13 лет)',
+      subject: 'Таджвид и Коран',
+      grade: '11–13 лет',
+      joinCode: `TJW${Math.floor(100 + Math.random() * 899)}`,
+      scheduleDays: [3, 6],
+      lessonTime: '14:00 МСК',
+      room: 'Zoom',
+      description:
+        'Исправление чтения Священного Корана, постановка махараджей, правила таджвида, краткий тафсир и адаб по манхаджу Ахлю Сунна. Устаза Юлия.',
       students: [
-        { name: 'Абрамов Даниил', note: 'Активен на уроках' },
-        { name: 'Волкова София', note: 'Олимпиадная группа' },
-        { name: 'Громов Артём', note: 'Повторить знаки при раскрытии скобок' },
-        { name: 'Егорова Полина', note: '' },
-        { name: 'Морозов Кирилл', note: '' },
-        { name: 'Соколова Анна', note: 'Староста класса' },
+        { name: 'Амина Хасанова', note: 'Хорошо читает суру Ан-Наба' },
+        { name: 'Марьям Исмаилова', note: 'Закрепить буквы халька' },
+        { name: 'Сафия Абдуллаева', note: 'Стабильно сдаёт конспекты' },
+        { name: 'Хадиджа Юсупова', note: '' },
+        { name: 'Айша Каримова', note: 'Повторить правила нун сакина' },
       ],
       topics: [
-        { title: 'Линейные уравнения с одной переменной', unit: 'Уравнения', hours: 2, lessonType: 'Изучение нового', objective: 'Научиться решать уравнения вида ax = b.', materials: '§7, с. 41–44' },
-        { title: 'Решение текстовых задач с помощью уравнений', unit: 'Уравнения', hours: 1, lessonType: 'Практикум', objective: 'Составлять математическую модель задачи.', materials: '§8, №152–160' },
-        { title: 'Координатная плоскость и график функции', unit: 'Функции', hours: 2, lessonType: 'Изучение нового', objective: 'Строить точки и читать графики линейных функций.', materials: '§12, рабочая тетрадь' },
-        { title: 'Прямая пропорциональность y = kx', unit: 'Функции', hours: 1, lessonType: 'Изучение нового', objective: 'Определять угол наклона графика по коэффициенту k.', materials: '§15, карточки' },
-        { title: 'Контрольная работа: Линейная функция', unit: 'Функции', hours: 1, lessonType: 'Контрольная', objective: 'Проверить усвоение раздела «Функции».', materials: 'Дидактические материалы, вар. 1–2' },
+        {
+          title: 'Сура Ан-Наба (аяты 1–20): чтение и разбор ошибок',
+          unit: '30-й джуз',
+          hours: 1,
+          lessonType: 'Практикум',
+          objective: 'Исправить махараджи и отработать тягучие буквы (мадд).',
+          materials: 'Мусхаф, тетрадь для конспектов, запись урока в группе',
+        },
+        {
+          title: 'Правила нун сакина и танвина: изхар и идгам',
+          unit: 'Таджвид',
+          hours: 2,
+          lessonType: 'Изучение нового',
+          objective: 'Научиться находить и правильно произносить изхар и идгам при чтении.',
+          materials: 'Конспект по таджвиду, сура Ан-Назиат',
+        },
+        {
+          title: 'Сура Абаса: постановка махараджей и краткий тафсир',
+          unit: '30-й джуз',
+          hours: 1,
+          lessonType: 'Практикум',
+          objective: 'Укрепить чтение сложных сочетаний и понять смысл аятов.',
+          materials: 'Мусхаф, аудиозапись чтения',
+        },
+        {
+          title: 'Повторение и проверка чтения изученных сур',
+          unit: 'Закрепление',
+          hours: 1,
+          lessonType: 'Контрольная',
+          objective: 'Проверить самостоятельное чтение без подсказок.',
+          materials: 'Суры Ан-Наба — Абаса',
+        },
       ],
-      announcement: 'Добро пожаловать в класс 7 «А»! Все домашние задания и материалы уроков теперь публикуются здесь. Напоминаю: в пятницу берём линейку и карандаш для построения графиков.',
-      generalMsg: 'Здравствуйте! Подскажите, пожалуйста, на завтра нужно решать номер 158 полностью или только пункты а и б?',
+      hwTitle: 'Выучить конспект по изхару и прислать аудио суры Ан-Наба (1–15)',
+      hwDesc:
+        '1. Прочитать аяты 1–15 не спеша, обращая внимание на махараджи.\n2. Найти в аятах 3 примера изхара и выписать в тетрадь.\n3. Прислать фото конспекта и аудио в чат класса.',
+      announcement:
+        'Ассаляму алейкум, дорогие ученицы! Напоминаю: встречаемся в среду и субботу в 14:00 по МСК в Zoom. До урока подготовьте, пожалуйста, мусхаф и тетрадь для конспектов.',
+      generalMsg:
+        'Уа алейкум ассалям, устаза! Фото конспекта можно отправить прямо сюда после урока?',
     },
     {
-      classId: `cls_phy9b_${Date.now().toString(36)}`,
-      name: '9 «Б» — Физика',
-      subject: 'Физика',
-      grade: '9 «Б»',
-      joinCode: `PHY9B${Math.floor(10 + Math.random() * 89)}`,
-      scheduleDays: [2, 4],
-      lessonTime: '11:20',
-      room: 'Каб. 212',
-      description: 'Кинематика, законы Ньютона и подготовка к лабораторным работам.',
+      classId: `cls_ai_${Date.now().toString(36)}`,
+      name: 'ИИ в образовании (10–15 лет)',
+      subject: 'ИИ и цифровые навыки',
+      grade: '10–15 лет',
+      joinCode: `AIE${Math.floor(100 + Math.random() * 899)}`,
+      scheduleDays: [7],
+      lessonTime: '18:00 МСК',
+      room: 'Zoom',
+      description:
+        'Грамотное взаимодействие с нейросетями для учёбы, языков, презентаций и создания своих проектов. Устаза Умм Усман.',
       students: [
-        { name: 'Белов Максим', note: '' },
-        { name: 'Ковалёва Дарья', note: 'Готовит доклад' },
-        { name: 'Лебедев Егор', note: '' },
-        { name: 'Новикова Мария', note: 'Сдаёт физику на ОГЭ' },
-        { name: 'Орлов Иван', note: '' },
+        { name: 'Усман Магомедов', note: 'Интересуется созданием игр' },
+        { name: 'Фатима Сулейманова', note: 'Отличные презентации' },
+        { name: 'Ибрагим Ахмедов', note: '' },
+        { name: 'Ясмина Гасанова', note: 'Практикует английский с ИИ' },
+        { name: 'Зейнаб Рахимова', note: '' },
       ],
       topics: [
-        { title: 'Равномерное и равноускоренное движение', unit: 'Кинематика', hours: 1, lessonType: 'Изучение нового', objective: 'Вывести формулу ускорения и скорости.', materials: '§5, задачи 1–4' },
-        { title: 'Свободное падение тел', unit: 'Кинематика', hours: 1, lessonType: 'Практикум', objective: 'Применять формулы при g = 9,8 м/с².', materials: '§13, с. 56' },
-        { title: 'Первый и второй законы Ньютона', unit: 'Динамика', hours: 2, lessonType: 'Изучение нового', objective: 'Различать инерциальные системы отсчёта и формулу F = ma.', materials: '§10–11, демонстрация тележки' },
-        { title: 'Лабораторная работа: Измерение ускорения', unit: 'Динамика', hours: 1, lessonType: 'Практикум', objective: 'Рассчитать ускорение шарика на наклонном жёлобе.', materials: 'Бланк ЛР №1, секундомер' },
+        {
+          title: 'Как устроены нейросети и секреты точных запросов',
+          unit: 'Основы ИИ',
+          hours: 1,
+          lessonType: 'Изучение нового',
+          objective: 'Научиться формулировать понятный и безопасный запрос (промпт).',
+          materials: 'Памятка по промптам, Zoom-запись',
+        },
+        {
+          title: 'ИИ как помощник в изучении английского языка',
+          unit: 'Учёба и языки',
+          hours: 1,
+          lessonType: 'Практикум',
+          objective: 'Потренировать диалог, словарь и проверку предложений.',
+          materials: 'Рабочий лист «Мой учебный диалог»',
+        },
+        {
+          title: 'Проверка фактов и подготовка докладов с ИИ',
+          unit: 'Критическое мышление',
+          hours: 1,
+          lessonType: 'Практикум',
+          objective: 'Научиться перепроверять ответы и оформлять структуру доклада.',
+          materials: 'Чек-лист проверки достоверности',
+        },
+        {
+          title: 'Создание мини-игры «Космический код»',
+          unit: 'Творческий проект',
+          hours: 2,
+          lessonType: 'Практикум',
+          objective: 'Собрать прототип своей первой интерактивной игры.',
+          materials: 'Шаблон сценария игры',
+        },
       ],
-      announcement: 'Уважаемый 9 «Б»! На следующем уроке будет лабораторная работа. Повторите, пожалуйста, формулу перемещения при равноускоренном движении.',
-      generalMsg: 'Бланк лабораторной работы можно заполнять ручкой или карандашом?',
+      hwTitle: 'Составить 3 учебных запроса для своего предмета',
+      hwDesc:
+        'Выберите любой школьный предмет и составьте 3 подробных запроса: объяснить сложную тему простыми словами, придумать мини-тест и проверить ваше решение.',
+      announcement:
+        'Ассаляму алейкум, ребята! В воскресенье в 18:00 по МСК продолжаем работу над проектами и разбираем секреты проверки информации в нейросетях.',
+      generalMsg:
+        'Здравствуйте! А можно выбрать для задания тему по географии или только по математике?',
+    },
+    {
+      classId: `cls_rus9_${Date.now().toString(36)}`,
+      name: 'Русский язык · Подготовка к ОГЭ (9 класс)',
+      subject: 'Русский язык',
+      grade: '9 класс',
+      joinCode: `RUS${Math.floor(100 + Math.random() * 899)}`,
+      scheduleDays: [2, 4],
+      lessonTime: '16:00 МСК',
+      room: 'Zoom',
+      description:
+        'Государственная программа 9 класса, отработка изложения, тестовой части и сочинения ОГЭ с поддержкой и без стресса.',
+      students: [
+        { name: 'Абдуллах Мусаев', note: '' },
+        { name: 'Асия Нургалиева', note: 'Сильное сочинение' },
+        { name: 'Билал Шарипов', note: 'Повторить пунктуацию в СПП' },
+        { name: 'Лейла Закирова', note: '' },
+      ],
+      topics: [
+        {
+          title: 'Сжатое изложение: способы сжатия текста',
+          unit: 'ОГЭ · Часть 1',
+          hours: 2,
+          lessonType: 'Практикум',
+          objective: 'Выделять микротемы и уверенно применять исключение и обобщение.',
+          materials: 'Аудиотекст ФИПИ, памятка',
+        },
+        {
+          title: 'Синтаксический анализ предложения',
+          unit: 'ОГЭ · Часть 2',
+          hours: 1,
+          lessonType: 'Изучение нового',
+          objective: 'Находить грамматическую основу в осложнённых предложениях.',
+          materials: 'Сборник вариантов 1–3',
+        },
+        {
+          title: 'Сочинение-рассуждение: структура и аргументы',
+          unit: 'ОГЭ · Часть 3',
+          hours: 1,
+          lessonType: 'Практикум',
+          objective: 'Собрать понятный план сочинения с опорой на прочитанный текст.',
+          materials: 'Шаблон абзацев, критерии оценивания',
+        },
+      ],
+      hwTitle: 'Написать черновик сжатого изложения (70–90 слов)',
+      hwDesc:
+        'Прослушайте аудиотекст дважды, выделите 3 микротемы и запишите сжатый вариант. Не забудьте проверить орфографию и знаки препинания.',
+      announcement:
+        'Ассаляму алейкум, 9 класс! Помните: каждый экзамен — это просто этап. Идём спокойно, шаг за шагом. Жду вас во вторник и четверг в 16:00 по МСК.',
+      generalMsg:
+        'Устаза, можно сдать черновик изложения вечером в среду на проверку?',
     },
   ];
 
@@ -98,7 +215,7 @@ export async function seedDemoClasses(teacherName: string): Promise<string> {
 
     batch.set(doc(db, 'classes', spec.classId, 'members', uid), {
       userId: uid,
-      displayName: teacherName || 'Учитель',
+      displayName: teacherName || 'Устаза Умм Усман',
       role: 'teacher',
       joinedAt: serverTimestamp(),
     });
@@ -188,7 +305,7 @@ export async function seedDemoClasses(teacherName: string): Promise<string> {
         lessonNumber: ld.lessonNumber,
         lessonType: ld.lessonType,
         objective: ld.objective,
-        notes: idx === 0 ? 'Разобрали 6 типовых примеров у доски.' : '',
+        notes: idx === 0 ? 'Провели созвон в Zoom, запись и конспект опубликованы.' : '',
         materials: ld.materials,
         status,
         createdAt: serverTimestamp(),
@@ -196,16 +313,11 @@ export async function seedDemoClasses(teacherName: string): Promise<string> {
       });
     });
 
-    // Sample homework
-    const hwId = 'hw_1';
-    batch.set(doc(db, 'classes', spec.classId, 'homeworks', hwId), {
+    batch.set(doc(db, 'classes', spec.classId, 'homeworks', 'hw_1'), {
       lessonId: secondLessonId || firstLessonId,
-      title: spec.subject === 'Алгебра' ? '§7, №156–158 (письменно)' : '§5, задачи 2 и 4 в тетради',
-      description:
-        spec.subject === 'Алгебра'
-          ? 'Решить уравнения с полной записью шагов. Пункт (в) в №158 — по желанию на дополнительную пятёрку.'
-          : 'Записать «Дано», формулы в общем виде и перевести все величины в систему СИ.',
-      dueDate: addDays(new Date(), 2),
+      title: spec.hwTitle,
+      description: spec.hwDesc,
+      dueDate: addDays(new Date(), 3),
       targetType: 'class',
       targetStudentIds: [],
       status: 'active',
@@ -213,9 +325,8 @@ export async function seedDemoClasses(teacherName: string): Promise<string> {
       updatedAt: serverTimestamp(),
     });
 
-    // Sample attendance & grades for lesson 1
     if (firstLessonId) {
-      const sampleGrades = [5, 5, 4, 4, 5, 4];
+      const sampleGrades = [5, 5, 4, 5, 4];
       studentIds.forEach((stuId, idx) => {
         const present = idx === 2 ? 'late' : 'present';
         batch.set(doc(db, 'classes', spec.classId, 'attendance', `${firstLessonId}_${stuId}`), {
@@ -228,12 +339,11 @@ export async function seedDemoClasses(teacherName: string): Promise<string> {
       });
     }
 
-    // Sample announcements & chat
     batch.set(doc(db, 'classes', spec.classId, 'messages', 'msg_ann_1'), {
       channel: 'announcements',
       threadId: 'all',
       senderId: uid,
-      senderName: teacherName || 'Учитель',
+      senderName: teacherName || 'Устаза Умм Усман',
       senderRole: 'teacher',
       text: spec.announcement,
       createdAt: serverTimestamp(),
@@ -243,7 +353,7 @@ export async function seedDemoClasses(teacherName: string): Promise<string> {
       channel: 'general',
       threadId: 'all',
       senderId: uid,
-      senderName: spec.students[1]?.name ?? 'Ученик',
+      senderName: spec.students[0]?.name ?? 'Ученица',
       senderRole: 'student',
       text: spec.generalMsg,
       createdAt: serverTimestamp(),

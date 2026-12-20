@@ -126,7 +126,7 @@ export function ClassModal({ open, editingClass, onClose, onSave }: ClassModalPr
                 type="text"
                 value={grade}
                 onChange={(e) => setGrade(e.target.value)}
-                placeholder="Например, 7 «А»"
+                placeholder="Например, 11–13 лет или 9 класс"
                 maxLength={40}
                 className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#467A27] focus:outline-none"
               />
@@ -139,7 +139,7 @@ export function ClassModal({ open, editingClass, onClose, onSave }: ClassModalPr
                 type="text"
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
-                placeholder="Например, Алгебра"
+                placeholder="Таджвид / Акыда / Русский язык / ИИ"
                 maxLength={100}
                 className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#467A27] focus:outline-none"
               />
@@ -205,20 +205,20 @@ export function ClassModal({ open, editingClass, onClose, onSave }: ClassModalPr
                 type="text"
                 value={lessonTime}
                 onChange={(e) => setLessonTime(e.target.value)}
-                placeholder="09:30"
+                placeholder="14:00 МСК"
                 maxLength={20}
                 className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm text-[#0F172A] tabular-nums focus:border-[#467A27] focus:outline-none"
               />
             </div>
             <div>
               <label className="block text-xs font-medium text-[#475569] mb-1.5">
-                Кабинет
+                Формат / платформа
               </label>
               <input
                 type="text"
                 value={room}
                 onChange={(e) => setRoom(e.target.value)}
-                placeholder="Каб. 304"
+                placeholder="Zoom"
                 maxLength={40}
                 className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm text-[#0F172A] focus:border-[#467A27] focus:outline-none"
               />
@@ -355,7 +355,7 @@ export function JoinClassModal({ open, defaultName, onClose, onJoin }: JoinClass
               type="text"
               value={code}
               onChange={(e) => setCode(e.target.value.toUpperCase())}
-              placeholder="Например, ALG7A42"
+              placeholder="Например, TJW482"
               maxLength={20}
               className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm font-mono text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#467A27] focus:outline-none"
             />
@@ -368,7 +368,7 @@ export function JoinClassModal({ open, defaultName, onClose, onJoin }: JoinClass
               type="text"
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
-              placeholder="Например, Анна Соколова"
+              placeholder="Например, Амина Хасанова"
               maxLength={80}
               className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#467A27] focus:outline-none"
             />

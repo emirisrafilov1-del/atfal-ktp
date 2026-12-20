@@ -81,8 +81,6 @@ import type {
   UserRole,
 } from './types';
 
-const TEACHER_AVATAR = '/src/assets/images/teacher_portrait_avatar_1797794477350.jpg';
-
 const NAV_ITEMS: { id: NavSection; label: string; icon: typeof LayoutGrid }[] = [
   { id: 'overview', label: 'Обзор', icon: LayoutGrid },
   { id: 'ktp', label: 'КТП', icon: BookOpen },
@@ -109,10 +107,10 @@ function WorkspaceApp() {
   const [anonErrorCode, setAnonErrorCode] = useState<string | null>(null);
   const [authBusy, setAuthBusy] = useState(false);
 
-  const [displayName, setDisplayName] = useState('Елена Смирнова');
+  const [displayName, setDisplayName] = useState<string>(SCHOOL_BRAND.defaultTeacherName);
   const [role, setRole] = useState<UserRole>('teacher');
   const [editingName, setEditingName] = useState(false);
-  const [nameDraft, setNameDraft] = useState('Елена Смирнова');
+  const [nameDraft, setNameDraft] = useState<string>(SCHOOL_BRAND.defaultTeacherName);
 
   const [memberships, setMemberships] = useState<UserMembership[]>([]);
   const [activeClassId, setActiveClassId] = useState<string | null>(null);
@@ -157,7 +155,7 @@ function WorkspaceApp() {
         try {
           const prof = await ensureUserProfile(
             currentUser.uid,
-            currentUser.displayName || 'Елена Смирнова',
+            currentUser.displayName || SCHOOL_BRAND.defaultTeacherName,
             'teacher',
           );
           setDisplayName(prof.displayName);
@@ -312,7 +310,7 @@ function WorkspaceApp() {
     try {
       const firstId = await seedDemoClasses(displayName);
       setActiveClassId(firstId);
-      showToast('Загружены 2 примера классов: 7 «А» (Алгебра) и 9 «Б» (Физика).');
+      showToast('Загружены 3 курса Atfal’ School: Тасхих, ИИ в образовании и Русский ОГЭ.');
     } catch (err) {
       showToast(err instanceof Error ? err.message : 'Не удалось загрузить пример.');
     } finally {
@@ -526,7 +524,7 @@ function WorkspaceApp() {
   // Loading auth screen
   if (!authReady) {
     return (
-      <div className="min-h-screen bg-[#F6F9F6] flex items-center justify-center p-6">
+      <div className="min-h-screen bg-[#FAFCF7] flex items-center justify-center p-6">
         <div className="flex flex-col items-center text-center space-y-3">
           <img
             src={SCHOOL_BRAND.logoUrl}
@@ -546,7 +544,7 @@ function WorkspaceApp() {
       anonErrorCode?.includes('operation-not-allowed') ||
       anonErrorCode?.includes('admin-restricted-operation');
     return (
-      <div className="min-h-screen bg-[#F6F9F6] flex items-center justify-center p-6">
+      <div className="min-h-screen bg-[#FAFCF7] flex items-center justify-center p-6">
         <div className="max-w-lg w-full bg-white border border-[#E2E8E3] rounded-xl p-8 space-y-5">
           <div className="flex items-center gap-4">
             <img
@@ -564,15 +562,26 @@ function WorkspaceApp() {
           <p className="text-sm text-[#475569] leading-relaxed">
             Единая система для ведения классов, КТП, расписания, домашних заданий, журнала и чата в реальном времени.
           </p>
-          <a
-            href={SCHOOL_BRAND.telegramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-xs font-medium text-[#467A27] hover:text-[#38631E] hover:underline"
-          >
-            <Send className="w-3.5 h-3.5" />
-            Telegram-канал школы: {SCHOOL_BRAND.telegramHandle}
-          </a>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href={SCHOOL_BRAND.telegramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#467A27] hover:text-[#38631E] hover:underline"
+            >
+              <Send className="w-3.5 h-3.5" />
+              Telegram: {SCHOOL_BRAND.telegramHandle}
+            </a>
+            <span className="text-[#CBD6C3]" aria-hidden="true">·</span>
+            <a
+              href={SCHOOL_BRAND.reviewsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-medium text-[#435445] hover:text-[#467A27] hover:underline"
+            >
+              Отзывы о школе
+            </a>
+          </div>
 
           {anonDisabled && (
             <div className="bg-[#FFFBEB] border border-[#FDE68A] rounded-lg p-4 space-y-2 text-xs text-[#92400E] leading-relaxed">
@@ -616,7 +625,7 @@ function WorkspaceApp() {
   const requiresClass = section !== 'overview' && section !== 'students';
 
   return (
-    <div className="min-h-screen bg-[#F6F9F6] flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-[#FAFCF7] flex flex-col lg:flex-row">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex lg:flex-col w-[256px] shrink-0 bg-white border-r border-[#E2E8E3] sticky top-0 h-screen">
         <div className="px-4 py-4 border-b border-[#E2E8E3] flex items-center gap-3">
@@ -740,13 +749,9 @@ function WorkspaceApp() {
         {/* Profile Footer */}
         <div className="px-4 py-3.5 border-t border-[#E2E8E3] flex items-center gap-3">
           <img
-            src={TEACHER_AVATAR}
+            src={SCHOOL_BRAND.logoUrl}
             alt={displayName}
-            referrerPolicy="no-referrer"
-            className="w-9 h-9 rounded-full object-cover border border-[#E2E8E3] shrink-0"
-            onError={(e) => {
-              (e.currentTarget as HTMLImageElement).style.display = 'none';
-            }}
+            className="w-9 h-9 rounded-full object-cover border border-[#E2E9DD] bg-white shrink-0"
           />
           <div className="min-w-0 flex-1">
             {editingName ? (

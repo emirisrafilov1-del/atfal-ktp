@@ -28,8 +28,6 @@ interface OverviewViewProps {
   seeding: boolean;
 }
 
-const BANNER_URL = '/src/assets/images/classroom_workspace_banner_1797794475959.jpg';
-
 export function OverviewView({
   classRoom,
   role,
@@ -49,82 +47,94 @@ export function OverviewView({
   if (!classRoom) {
     return (
       <div className="max-w-5xl mx-auto space-y-8">
-        <div className="bg-white border border-[#E2E8F0] rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+        <div className="atfal-hero-surface border border-[#E2E9DD] rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
           <div className="lg:col-span-7 p-8 sm:p-10 flex flex-col justify-center">
-            <div className="flex items-center gap-3 mb-4">
-              <img
-                src={SCHOOL_BRAND.logoUrl}
-                alt={SCHOOL_BRAND.name}
-                className="w-12 h-12 rounded-full object-cover border border-[#E2E8E3] bg-white shrink-0"
-              />
-              <div>
-                <div className="text-sm font-bold text-[#0F172A]">{SCHOOL_BRAND.name}</div>
-                <a
-                  href={SCHOOL_BRAND.telegramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-medium text-[#467A27] hover:underline"
-                >
-                  <Send className="w-3 h-3" />
-                  {SCHOOL_BRAND.telegramHandle}
-                </a>
-              </div>
+            <div className="flex flex-wrap items-center gap-2 text-xs text-[#5F7061] mb-3">
+              <span className="font-semibold text-[#467A27]">{SCHOOL_BRAND.name}</span>
+              <span aria-hidden="true">·</span>
+              <span>Исламская онлайн-школа Ахлю Сунна · СО</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0F172A] text-balance leading-[1.15] mb-4">
-              Составьте КТП один раз — календарь и задания соберутся сами
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#142216] text-balance leading-[1.15] mb-4">
+              Бережная организация уроков, КТП и заданий для семейного обучения
             </h1>
-            <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-xl mb-8">
-              Платформа {SCHOOL_BRAND.name} («{SCHOOL_BRAND.appSubtitle}») объединяет календарно-тематическое планирование, расписание уроков, выдачу домашних заданий, электронный журнал, архив, ИИ-помощника и чат классов.
+            <p className="text-sm sm:text-base text-[#435445] leading-relaxed max-w-xl mb-5">
+              Составьте КТП один раз — приложение само соберёт календарь занятий по МСК, карточки уроков, домашние задания и живой чат с устазами и учениками.
             </p>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#5F7061] mb-7">
+              {SCHOOL_BRAND.pillars.map((pillar, idx) => (
+                <span key={pillar} className="inline-flex items-center gap-3">
+                  <span>{pillar}</span>
+                  {idx < SCHOOL_BRAND.pillars.length - 1 && (
+                    <span className="text-[#CBD6C3]" aria-hidden="true">·</span>
+                  )}
+                </span>
+              ))}
+            </div>
             <div className="flex flex-wrap items-center gap-3">
               <button
                 onClick={onOpenCreateClass}
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#467A27] hover:bg-[#38631E] rounded-lg transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#467A27] hover:bg-[#38631E] rounded-xl transition-colors whitespace-nowrap"
               >
                 <Plus className="w-4 h-4" />
-                Создать первый класс
+                Создать группу или класс
               </button>
               <button
                 onClick={onSeedDemo}
                 disabled={seeding}
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[#0F172A] bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#CBD5E1] rounded-lg transition-colors disabled:opacity-60 whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[#142216] bg-white hover:bg-[#F2F7EE] border border-[#CBD6C3] rounded-xl transition-colors disabled:opacity-60 whitespace-nowrap"
               >
-                {seeding ? 'Загрузка примеров...' : 'Загрузить пример (2 класса)'}
+                {seeding ? 'Загрузка курсов...' : 'Загрузить пример (3 курса)'}
               </button>
               <button
                 onClick={onOpenJoinClass}
-                className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#475569] hover:text-[#0F172A] transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#435445] hover:text-[#142216] transition-colors whitespace-nowrap"
               >
                 Войти по коду ученика
               </button>
             </div>
           </div>
-          <div className="lg:col-span-5 relative min-h-[240px] bg-gradient-to-br from-[#F2F8EC] to-[#E2E8F0]">
+          <div className="lg:col-span-5 flex flex-col items-center justify-center p-8 lg:border-l border-t lg:border-t-0 border-[#E2E9DD]/70 bg-white/45 text-center gap-4">
             <img
-              src={BANNER_URL}
-              alt="Рабочий стол учителя с тетрадью и учебниками"
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover lg:absolute lg:inset-0"
-              onError={(e) => {
-                (e.currentTarget as HTMLImageElement).style.display = 'none';
-              }}
+              src={SCHOOL_BRAND.logoUrl}
+              alt={SCHOOL_BRAND.name}
+              className="w-40 h-40 sm:w-48 sm:h-48 rounded-full object-cover bg-white shadow-sm ring-4 ring-[#FEF8D6]"
             />
+            <div className="flex items-center gap-3 text-xs">
+              <a
+                href={SCHOOL_BRAND.telegramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-medium text-[#467A27] hover:underline"
+              >
+                <Send className="w-3.5 h-3.5" />
+                {SCHOOL_BRAND.telegramHandle}
+              </a>
+              <span className="text-[#CBD6C3]" aria-hidden="true">·</span>
+              <a
+                href={SCHOOL_BRAND.reviewsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-[#435445] hover:text-[#467A27] hover:underline"
+              >
+                Отзывы о школе
+              </a>
+            </div>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {[
-            { step: '01', title: 'КТП класса', desc: 'Учитель добавляет темы, разделы и количество часов.' },
-            { step: '02', title: 'Умный календарь', desc: 'Темы автоматически распределяются по дням расписания.' },
-            { step: '03', title: 'Карточка урока и ДЗ', desc: 'К каждому уроку прикрепляются материалы и домашние задания.' },
-            { step: '04', title: 'Кабинет ученика и чат', desc: 'Ученики видят задания и общаются с учителем в реальном времени.' },
+            { step: '01', title: 'КТП курса', desc: 'Темы, разделы и часы по госпрограмме или исламским дисциплинам.' },
+            { step: '02', title: 'Календарь по МСК', desc: 'Автоматическое распределение уроков Zoom по дням расписания.' },
+            { step: '03', title: 'Конспекты и ДЗ', desc: 'Выдача заданий всей группе или отдельным ученикам.' },
+            { step: '04', title: 'Чат с устазой', desc: 'Объявления, общий чат и личные сообщения в реальном времени.' },
           ].map((item) => (
-            <div key={item.step} className="bg-white border border-[#E2E8F0] rounded-xl p-5">
+            <div key={item.step} className="bg-white border border-[#E2E9DD] rounded-2xl p-5">
               <div className="font-mono text-xs font-medium text-[#467A27] tabular-nums mb-2">
                 {item.step}
               </div>
-              <h3 className="text-sm font-semibold text-[#0F172A] mb-1">{item.title}</h3>
-              <p className="text-xs text-[#64748B] leading-relaxed">{item.desc}</p>
+              <h3 className="text-sm font-semibold text-[#142216] mb-1">{item.title}</h3>
+              <p className="text-xs text-[#5F7061] leading-relaxed">{item.desc}</p>
             </div>
           ))}
         </div>
@@ -160,11 +170,11 @@ export function OverviewView({
   return (
     <div className="max-w-6xl mx-auto space-y-6">
       {/* Header Banner */}
-      <div className="bg-white border border-[#E2E8F0] rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
-        <div className="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between">
+      <div className="atfal-hero-surface border border-[#E2E9DD] rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+        <div className="lg:col-span-9 p-6 sm:p-8 flex flex-col justify-between">
           <div>
-            <div className="flex flex-wrap items-center gap-2 text-xs text-[#64748B] mb-2">
-              <span className="font-medium text-[#0F172A]">{SCHOOL_BRAND.name}</span>
+            <div className="flex flex-wrap items-center gap-2 text-xs text-[#5F7061] mb-2">
+              <span className="font-semibold text-[#467A27]">{SCHOOL_BRAND.name}</span>
               <span aria-hidden="true">·</span>
               <span>{classRoom.subject}</span>
               <span aria-hidden="true">·</span>
@@ -194,29 +204,29 @@ export function OverviewView({
                 {SCHOOL_BRAND.telegramHandle}
               </a>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A] mb-2">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#142216] mb-2">
               {classRoom.name}
             </h1>
             {classRoom.description && (
-              <p className="text-sm text-[#475569] max-w-2xl leading-relaxed">
+              <p className="text-sm text-[#435445] max-w-2xl leading-relaxed">
                 {classRoom.description}
               </p>
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 mt-6 pt-5 border-t border-[#F1F5F9]">
+          <div className="flex flex-wrap items-center gap-3 mt-6 pt-5 border-t border-[#E2E9DD]/70">
             {role === 'teacher' ? (
               <>
                 <button
                   onClick={() => onNavigate('ktp')}
-                  className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#467A27] hover:bg-[#38631E] rounded-lg transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#467A27] hover:bg-[#38631E] rounded-xl transition-colors whitespace-nowrap"
                 >
                   <BookOpen className="w-4 h-4" />
                   Открыть КТП
                 </button>
                 <button
                   onClick={() => onNavigate('ai')}
-                  className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#0F172A] bg-white hover:bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#142216] bg-white hover:bg-[#F2F7EE] border border-[#CBD6C3] rounded-xl transition-colors whitespace-nowrap"
                 >
                   <Sparkles className="w-4 h-4 text-[#467A27]" />
                   ИИ-помощник
@@ -226,14 +236,14 @@ export function OverviewView({
               <>
                 <button
                   onClick={() => onNavigate('homework')}
-                  className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#467A27] hover:bg-[#38631E] rounded-lg transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#467A27] hover:bg-[#38631E] rounded-xl transition-colors whitespace-nowrap"
                 >
                   <ClipboardCheck className="w-4 h-4" />
                   Мои задания
                 </button>
                 <button
                   onClick={() => onNavigate('calendar')}
-                  className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#0F172A] bg-white hover:bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#142216] bg-white hover:bg-[#F2F7EE] border border-[#CBD6C3] rounded-xl transition-colors whitespace-nowrap"
                 >
                   <Calendar className="w-4 h-4 text-[#467A27]" />
                   Расписание
@@ -243,10 +253,10 @@ export function OverviewView({
 
             <button
               onClick={copyCode}
-              className="inline-flex items-center gap-2 px-3 py-2 text-xs font-medium text-[#475569] hover:text-[#0F172A] border border-[#E2E8F0] rounded-lg transition-colors ml-auto whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-3 py-2 text-xs font-medium text-[#435445] hover:text-[#142216] bg-white/80 border border-[#E2E9DD] rounded-xl transition-colors ml-auto whitespace-nowrap"
               title="Скопировать код для входа учеников в чат и класс"
             >
-              <span className="font-mono text-[#0F172A]">{classRoom.joinCode}</span>
+              <span className="font-mono text-[#142216]">{classRoom.joinCode}</span>
               {copiedCode ? (
                 <Check className="w-3.5 h-3.5 text-[#15803D]" />
               ) : (
@@ -257,16 +267,20 @@ export function OverviewView({
           </div>
         </div>
 
-        <div className="lg:col-span-4 relative min-h-[180px] bg-gradient-to-br from-[#F2F8EC] to-[#E2E8F0] border-t lg:border-t-0 lg:border-l border-[#E2E8F0]">
+        <div className="lg:col-span-3 hidden lg:flex flex-col items-center justify-center p-6 border-l border-[#E2E9DD]/70 bg-white/50">
           <img
-            src={BANNER_URL}
-            alt="Рабочий стол учителя"
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-cover lg:absolute lg:inset-0"
-            onError={(e) => {
-              (e.currentTarget as HTMLImageElement).style.display = 'none';
-            }}
+            src={SCHOOL_BRAND.logoUrl}
+            alt={SCHOOL_BRAND.name}
+            className="w-32 h-32 rounded-full object-cover bg-white ring-4 ring-[#FEF8D6]"
           />
+          <a
+            href={SCHOOL_BRAND.reviewsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 text-xs font-medium text-[#5F7061] hover:text-[#467A27] hover:underline"
+          >
+            Отзывы о школе
+          </a>
         </div>
       </div>
 
